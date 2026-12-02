@@ -7,6 +7,8 @@ const int moonPin = 5;
 const int starPin = 6;
 const int ledPin = LED_BUILTIN;
 
+unsigned long lastPrintTime = 0;
+
 // Game settings
 int darkLimit = 150;
 float minDistance = 10;
@@ -148,17 +150,20 @@ void checkSensors() {
   float distance = getDistance();
   float lightPercent = light * 100.0 / 1023.0;
 
-  // Keep sending both sensor readings during every stage.
-  Serial.print("LIGHT,");
-  Serial.print(light);
-  Serial.print(",");
-  Serial.println(lightPercent, 1);
+  if (millis() - lastPrintTime >= 1000) {
+    lastPrintTime = millis();
 
-  if (distance == -1) {
-    Serial.println("DISTANCE,INVALID");
-  } else {
-    Serial.print("DISTANCE,");
-    Serial.println(distance, 1);
+    Serial.print("LIGHT,");
+    Serial.print(light);
+    Serial.print(",");
+    Serial.println(lightPercent, 1);
+
+    if (distance == -1) {
+      Serial.println("DISTANCE,INVALID");
+    } else {
+      Serial.print("DISTANCE,");
+      Serial.println(distance, 1);
+    }
   }
 
   bool correct = false;
