@@ -1,0 +1,462 @@
+[
+    {
+        "id": "b0e6118466a65620",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1c70ce0c82d5dba0",
+        "type": "serial-port",
+        "name": "COM6",
+        "serialport": "COM6",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "13ae0530b90c6323",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "f7a4064da009d0e3",
+        "type": "ui-theme",
+        "name": "UMBRA Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "bca27e151d877534",
+        "type": "ui-page",
+        "name": "MissionControl",
+        "ui": "13ae0530b90c6323",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "f7a4064da009d0e3",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "45517f5ae7818aa8",
+        "type": "ui-group",
+        "name": "The Threshold",
+        "page": "bca27e151d877534",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "24463fec9126339e",
+        "type": "ui-group",
+        "name": "TheWatcher",
+        "page": "bca27e151d877534",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "12bff5a8a26ae2cc",
+        "type": "serial in",
+        "z": "b0e6118466a65620",
+        "name": "Arduino input",
+        "serial": "1c70ce0c82d5dba0",
+        "x": 110,
+        "y": 180,
+        "wires": [
+            [
+                "5968d1370ad98937",
+                "ce5dce185fae840c"
+            ]
+        ]
+    },
+    {
+        "id": "5968d1370ad98937",
+        "type": "function",
+        "z": "b0e6118466a65620",
+        "name": "Read light",
+        "func": "let text = msg.payload.trim();\n\n// Check the light message format\nlet lightPattern = /^LIGHT,\\d+,\\d+(\\.\\d+)?$/;\nlet validMessage = lightPattern.test(text);\n\nif (validMessage == false) {\n    return null;\n}\n\nlet parts = text.split(\",\");\nlet raw = Number(parts[1]);\nlet percent = Number(parts[2]);\n\n// Ignore values outside the sensor range\nif (raw > 1023 || percent > 100) {\n    return null;\n}\n\nmsg.raw = raw;\nmsg.payload = percent;\nmsg.topic = \"Light\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 180,
+        "wires": [
+            [
+                "11f2e9a12dfad024",
+                "4123e5cfa4941bc3",
+                "f5b29a0fdae532ea"
+            ]
+        ]
+    },
+    {
+        "id": "4123e5cfa4941bc3",
+        "type": "ui-text",
+        "z": "b0e6118466a65620",
+        "group": "24463fec9126339e",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Raw light (0–1023)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "raw",
+        "valueType": "msg",
+        "x": 550,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "11f2e9a12dfad024",
+        "type": "ui-gauge",
+        "z": "b0e6118466a65620",
+        "name": "Project UMBRA",
+        "group": "24463fec9126339e",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light level (%)",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 540,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ce5dce185fae840c",
+        "type": "function",
+        "z": "b0e6118466a65620",
+        "name": "Read distance",
+        "func": "let text = msg.payload.trim();\n\n// Check the distance message format\nlet distancePattern = /^DISTANCE,\\d+(\\.\\d+)?$/;\nlet validMessage = distancePattern.test(text);\n\nif (validMessage == false) {\n    return null;\n}\n\nlet parts = text.split(\",\");\nlet distance = Number(parts[1]);\n\n// Ignore values outside the sensor range\nif (distance < 2 || distance > 400) {\n    return null;\n}\n\nmsg.payload = distance;\nmsg.topic = \"Distance\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 320,
+        "wires": [
+            [
+                "ed31c8f179019772",
+                "c6776cb8c74f54af"
+            ]
+        ]
+    },
+    {
+        "id": "ed31c8f179019772",
+        "type": "ui-gauge",
+        "z": "b0e6118466a65620",
+        "name": "",
+        "group": "45517f5ae7818aa8",
+        "order": 0,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Distance",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "cm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 580,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f5b29a0fdae532ea",
+        "type": "ui-chart",
+        "z": "b0e6118466a65620",
+        "group": "24463fec9126339e",
+        "name": "",
+        "label": "Light history (%)",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 560,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c6776cb8c74f54af",
+        "type": "ui-chart",
+        "z": "b0e6118466a65620",
+        "group": "45517f5ae7818aa8",
+        "name": "",
+        "label": "Distance history (cm)",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 640,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d17293225c3d6b86",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.1.0",
+            "@flowfuse/node-red-dashboard": "1.39.0"
+        }
+    }
+]
