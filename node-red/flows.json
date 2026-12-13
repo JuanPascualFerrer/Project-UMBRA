@@ -1,462 +1,577 @@
 [
-    {
-        "id": "b0e6118466a65620",
-        "type": "tab",
-        "label": "Flow 1",
-        "disabled": false,
-        "info": "",
-        "env": []
+  {
+    "id": "2be06c283415e8bc",
+    "type": "tab",
+    "label": "Project UMBRA",
+    "disabled": false,
+    "info": "Use ProjectUmbra.ino at 9600 baud. The Arduino runs the puzzles. Node-RED displays the game, calculates statistics and sends commands."
+  },
+  {
+    "id": "a3399cbf97ba9e22",
+    "type": "serial-port",
+    "name": "UMBRA USB",
+    "serialport": "COM6",
+    "serialbaud": "9600",
+    "databits": 8,
+    "parity": "none",
+    "stopbits": 1,
+    "waitfor": "",
+    "dtr": "none",
+    "rts": "none",
+    "cts": "none",
+    "dsr": "none",
+    "newline": "\\n",
+    "bin": "false",
+    "out": "char",
+    "addchar": "",
+    "responsetimeout": 10000
+  },
+  {
+    "id": "ba21ef8341456155",
+    "type": "ui-base",
+    "name": "Project UMBRA",
+    "path": "/umbra",
+    "appIcon": "",
+    "includeClientData": false,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "4333b4e9927b4215",
+    "type": "ui-theme",
+    "name": "UMBRA Night",
+    "colors": {
+      "surface": "#172231",
+      "primary": "#edb451",
+      "bgPage": "#0b131e",
+      "groupBg": "#172231",
+      "groupOutline": "#32445a"
     },
-    {
-        "id": "1c70ce0c82d5dba0",
-        "type": "serial-port",
-        "name": "COM6",
-        "serialport": "COM6",
-        "serialbaud": "9600",
-        "databits": 8,
-        "parity": "none",
-        "stopbits": 1,
-        "waitfor": "",
-        "dtr": "none",
-        "rts": "none",
-        "cts": "none",
-        "dsr": "none",
-        "newline": "\\n",
-        "bin": "false",
-        "out": "char",
-        "addchar": "",
-        "responsetimeout": 10000
-    },
-    {
-        "id": "13ae0530b90c6323",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control"
-        ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
-    },
-    {
-        "id": "f7a4064da009d0e3",
-        "type": "ui-theme",
-        "name": "UMBRA Theme",
-        "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#0d74ce",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
-        "id": "bca27e151d877534",
-        "type": "ui-page",
-        "name": "MissionControl",
-        "ui": "13ae0530b90c6323",
-        "path": "/page2",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "f7a4064da009d0e3",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 1,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "45517f5ae7818aa8",
-        "type": "ui-group",
-        "name": "The Threshold",
-        "page": "bca27e151d877534",
-        "width": 6,
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "24463fec9126339e",
-        "type": "ui-group",
-        "name": "TheWatcher",
-        "page": "bca27e151d877534",
-        "width": 6,
-        "height": 1,
-        "order": 2,
-        "showTitle": true,
-        "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
-    },
-    {
-        "id": "12bff5a8a26ae2cc",
-        "type": "serial in",
-        "z": "b0e6118466a65620",
-        "name": "Arduino input",
-        "serial": "1c70ce0c82d5dba0",
-        "x": 110,
-        "y": 180,
-        "wires": [
-            [
-                "5968d1370ad98937",
-                "ce5dce185fae840c"
-            ]
-        ]
-    },
-    {
-        "id": "5968d1370ad98937",
-        "type": "function",
-        "z": "b0e6118466a65620",
-        "name": "Read light",
-        "func": "let text = msg.payload.trim();\n\n// Check the light message format\nlet lightPattern = /^LIGHT,\\d+,\\d+(\\.\\d+)?$/;\nlet validMessage = lightPattern.test(text);\n\nif (validMessage == false) {\n    return null;\n}\n\nlet parts = text.split(\",\");\nlet raw = Number(parts[1]);\nlet percent = Number(parts[2]);\n\n// Ignore values outside the sensor range\nif (raw > 1023 || percent > 100) {\n    return null;\n}\n\nmsg.raw = raw;\nmsg.payload = percent;\nmsg.topic = \"Light\";\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 300,
-        "y": 180,
-        "wires": [
-            [
-                "11f2e9a12dfad024",
-                "4123e5cfa4941bc3",
-                "f5b29a0fdae532ea"
-            ]
-        ]
-    },
-    {
-        "id": "4123e5cfa4941bc3",
-        "type": "ui-text",
-        "z": "b0e6118466a65620",
-        "group": "24463fec9126339e",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "name": "",
-        "label": "Raw light (0–1023)",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "raw",
-        "valueType": "msg",
-        "x": 550,
-        "y": 120,
-        "wires": []
-    },
-    {
-        "id": "11f2e9a12dfad024",
-        "type": "ui-gauge",
-        "z": "b0e6118466a65620",
-        "name": "Project UMBRA",
-        "group": "24463fec9126339e",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Light level (%)",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "%",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "100",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 540,
-        "y": 60,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "ce5dce185fae840c",
-        "type": "function",
-        "z": "b0e6118466a65620",
-        "name": "Read distance",
-        "func": "let text = msg.payload.trim();\n\n// Check the distance message format\nlet distancePattern = /^DISTANCE,\\d+(\\.\\d+)?$/;\nlet validMessage = distancePattern.test(text);\n\nif (validMessage == false) {\n    return null;\n}\n\nlet parts = text.split(\",\");\nlet distance = Number(parts[1]);\n\n// Ignore values outside the sensor range\nif (distance < 2 || distance > 400) {\n    return null;\n}\n\nmsg.payload = distance;\nmsg.topic = \"Distance\";\n\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 320,
-        "y": 320,
-        "wires": [
-            [
-                "ed31c8f179019772",
-                "c6776cb8c74f54af"
-            ]
-        ]
-    },
-    {
-        "id": "ed31c8f179019772",
-        "type": "ui-gauge",
-        "z": "b0e6118466a65620",
-        "name": "",
-        "group": "45517f5ae7818aa8",
-        "order": 0,
-        "value": "payload",
-        "valueType": "msg",
-        "width": 3,
-        "height": 3,
-        "gtype": "gauge-half",
-        "gstyle": "needle",
-        "title": "Distance",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "cm",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "4",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "7",
-                "color": "#ea5353",
-                "text": "",
-                "textType": "label"
-            }
-        ],
-        "min": 0,
-        "max": "50",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 580,
-        "y": 240,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "f5b29a0fdae532ea",
-        "type": "ui-chart",
-        "z": "b0e6118466a65620",
-        "group": "24463fec9126339e",
-        "name": "",
-        "label": "Light history (%)",
-        "order": 9007199254740991,
-        "chartType": "line",
-        "category": "topic",
-        "categoryType": "msg",
-        "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "0",
-        "ymax": "100",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": "5",
-        "removeOlderUnit": "60",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 6,
-        "height": 8,
-        "className": "",
-        "interpolation": "linear",
-        "x": 560,
-        "y": 180,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "c6776cb8c74f54af",
-        "type": "ui-chart",
-        "z": "b0e6118466a65620",
-        "group": "45517f5ae7818aa8",
-        "name": "",
-        "label": "Distance history (cm)",
-        "order": 9007199254740991,
-        "chartType": "line",
-        "category": "topic",
-        "categoryType": "msg",
-        "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
-        "xAxisType": "time",
-        "xAxisFormat": "",
-        "xAxisFormatType": "auto",
-        "xmin": "",
-        "xmax": "",
-        "yAxisLabel": "",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
-        "ymin": "0",
-        "ymax": "",
-        "bins": 10,
-        "action": "append",
-        "stackSeries": false,
-        "pointShape": "circle",
-        "pointRadius": 4,
-        "showLegend": true,
-        "removeOlder": "5",
-        "removeOlderUnit": "60",
-        "removeOlderPoints": "",
-        "colors": [
-            "#0095ff",
-            "#ff0000",
-            "#ff7f0e",
-            "#2ca02c",
-            "#a347e1",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "textColor": [
-            "#666666"
-        ],
-        "textColorDefault": true,
-        "gridColor": [
-            "#e5e5e5"
-        ],
-        "gridColorDefault": true,
-        "width": 6,
-        "height": 8,
-        "className": "",
-        "interpolation": "linear",
-        "x": 640,
-        "y": 300,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "d17293225c3d6b86",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "node-red-node-serialport": "2.1.0",
-            "@flowfuse/node-red-dashboard": "1.39.0"
-        }
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
     }
+  },
+  {
+    "id": "5d1c829b2ed9dd56",
+    "type": "ui-page",
+    "name": "Mission Control",
+    "ui": "ba21ef8341456155",
+    "path": "/mission",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "4333b4e9927b4215",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "57fe3ba5618f65f4",
+    "type": "ui-page",
+    "name": "Diagnostics & Settings",
+    "ui": "ba21ef8341456155",
+    "path": "/analysis",
+    "icon": "chart-line",
+    "layout": "grid",
+    "theme": "4333b4e9927b4215",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 2,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "abf46c9f0b4fd13f",
+    "type": "ui-group",
+    "name": "Mission",
+    "page": "5d1c829b2ed9dd56",
+    "width": 12,
+    "height": 1,
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "cb2f430cabbfeed6",
+    "type": "ui-group",
+    "name": "Session",
+    "page": "57fe3ba5618f65f4",
+    "width": 12,
+    "height": 1,
+    "order": 2,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "e2784fe0711a8376",
+    "type": "ui-group",
+    "name": "The Watcher",
+    "page": "57fe3ba5618f65f4",
+    "width": 6,
+    "height": 1,
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "fbb0e7760ae1f6e6",
+    "type": "ui-group",
+    "name": "The Threshold",
+    "page": "57fe3ba5618f65f4",
+    "width": 6,
+    "height": 1,
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "a7a54fa696096b41",
+    "type": "serial in",
+    "z": "2be06c283415e8bc",
+    "x": 110,
+    "y": 200,
+    "wires": [
+      [
+        "e189a5edd2587c87"
+      ]
+    ],
+    "serial": "a3399cbf97ba9e22",
+    "name": "Arduino input"
+  },
+  {
+    "id": "e189a5edd2587c87",
+    "type": "function",
+    "z": "2be06c283415e8bc",
+    "x": 320,
+    "y": 200,
+    "wires": [
+      [
+        "b4170ab394532bc1",
+        "89204b362bdd89fc"
+      ],
+      [
+        "3606a3bdba444417",
+        "274bc27ff409d95e"
+      ],
+      [
+        "9bee2455484c727d",
+        "a0c4e82c284a6a85"
+      ]
+    ],
+    "name": "Check USB data",
+    "func": "// The Arduino sends DATA followed by 12 numbers.\n// The distance can also be -1 when there is no echo.\nlet line = String(msg.payload).trim();\nlet pattern = /^DATA,\\d+,(-1|\\d+)(,\\d+){10}$/;\nif (!pattern.test(line)) {\n    return null;\n}\n\nlet parts = line.split(\",\");\nlet raw = Number(parts[1]);\nlet mm = Number(parts[2]);\nlet stage = Number(parts[3]);\nlet seconds = Number(parts[4]);\nlet step = Number(parts[5]);\nlet open = Number(parts[6]);\nlet limit = Number(parts[7]);\nlet target = Number(parts[8]);\nlet hints = Number(parts[9]);\nlet hint = Number(parts[10]);\nlet mistakes = Number(parts[11]);\nlet holding = Number(parts[12]);\n\n// Ignore values that the game cannot produce.\nif (raw > 1023 || limit < 1 || limit > 1023) return null;\nif (mm !== -1 && (mm < 20 || mm > 4000)) return null;\nif (target < 5 || target > 40) return null;\nif (stage > 6 || seconds > 180 || step > 4) return null;\nif (open > 1 || hint > 1 || holding > 1) return null;\nif (hints > 3 || mistakes > 65535) return null;\n\n// Convert the light reading to a percentage with one decimal place.\nlet percent = raw * 100 / 1023;\nlet light = Number(percent.toFixed(1));\nlet lightMessage = { topic: \"Light\", payload: light };\n\n// Skip the distance chart and gauge if there is no echo.\nlet distance = null;\nlet distanceMessage = null;\nif (mm !== -1) {\n    distance = mm / 10;\n    distanceMessage = { topic: \"Distance\", payload: distance };\n}\n\nmsg.payload = {\n    raw, light, distance, stage, seconds, step, open,\n    limit, target, hints, hint, mistakes, holding\n};\n\n// Output 1 is for the two pages. Outputs 2 and 3 feed the graphs and gauges.\nreturn [msg, lightMessage, distanceMessage];",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "outputLabels": [
+      "Game and sensor data",
+      "Light (%)",
+      "Distance (cm)"
+    ]
+  },
+  {
+    "id": "b4170ab394532bc1",
+    "type": "function",
+    "z": "2be06c283415e8bc",
+    "x": 550,
+    "y": 60,
+    "wires": [
+      [
+        "45b33041386d8b47"
+      ]
+    ],
+    "name": "Game display",
+    "func": "let game = msg.payload;\n\n// Show the time left as minutes and seconds.\nlet minutes = Math.floor(game.seconds / 60);\nlet seconds = game.seconds % 60;\ngame.time = \"0\" + minutes + \":\" + String(seconds).padStart(2, \"0\");\n\n// The Arduino decides which puzzle is active.\nlet titles = [\n    \"Standby\", \"The Watcher\", \"The Threshold\", \"The Message\",\n    \"Mission complete\", \"Mission failed\", \"Time expired\"\n];\ngame.title = titles[game.stage];\ngame.clue = \"\";\n\nif (game.stage === 0) {\n    game.text = \"Solve three riddles in three minutes. Keep the lid closed.\";\n    if (game.open) game.text = \"Close the lid to begin.\";\n}\nif (game.stage === 1) {\n    game.text = \"I see without eyes. Give me three seconds of night.\";\n    game.clue = \"Cover the light sensor with your hand.\";\n}\nif (game.stage === 2) {\n    let number = game.target * 2;\n    game.text = \"I hear your echo. Find half of \" + number + \" in centimetres and hold still.\";\n    game.clue = \"Hold your palm \" + game.target + \" cm from the two silver circles.\";\n}\nif (game.stage === 3) {\n    game.text = \"Day gives way to night. A single star appears. Dawn returns.\";\n    game.clue = \"Sun · Moon · Star · Sun\";\n}\nif (game.stage === 4) {\n    game.text = \"The archive is yours. You may open the lid.\";\n}\nif (game.stage === 5) {\n    game.text = \"You opened the lid too early. Close it and reset the game.\";\n}\nif (game.stage === 6) {\n    game.text = \"The archive has gone dark. Reset the game to try again.\";\n}\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "89204b362bdd89fc",
+    "type": "function",
+    "z": "2be06c283415e8bc",
+    "x": 550,
+    "y": 140,
+    "wires": [
+      [
+        "499478e3cb7181ec"
+      ]
+    ],
+    "name": "Session statistics",
+    "func": "// The Reset statistics button clears this session in Check commands.\nlet data = msg.payload;\nlet session = flow.get(\"session\");\nif (!session) {\n    session = {\n        distances: [],\n        entries: 0,\n        target: null,\n        inside: null,\n        min: data.light,\n        max: data.light\n    };\n}\n\nsession.min = Math.min(session.min, data.light);\nsession.max = Math.max(session.max, data.light);\ndata.dark = data.raw < data.limit;\n\n// A different target needs a new starting point.\nif (data.target !== session.target) {\n    session.target = data.target;\n    session.inside = null;\n}\n\ndata.status = \"No echo\";\nif (data.distance !== null) {\n    // Keep only the last 20 valid readings.\n    session.distances.push(data.distance);\n    if (session.distances.length > 20) {\n        session.distances.shift();\n    }\n\n    // Count each move to within 2 cm of the target once, even if the hand stays there.\n    let inside = Math.abs(data.distance - data.target) <= 2;\n    if (inside && session.inside === false) {\n        session.entries++;\n    }\n    session.inside = inside;\n    data.status = inside ? \"Inside band\" : \"Outside band\";\n}\n\nlet total = 0;\nfor (let distance of session.distances) {\n    total += distance;\n}\n\ndata.average = \"—\";\nif (session.distances.length > 0) {\n    data.average = (total / session.distances.length).toFixed(1);\n}\ndata.entries = session.entries;\ndata.min = session.min;\ndata.max = session.max;\nflow.set(\"session\", session);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "45b33041386d8b47",
+    "type": "ui-template",
+    "z": "2be06c283415e8bc",
+    "x": 790,
+    "y": 60,
+    "wires": [
+      [
+        "97c217e77dbc1388"
+      ]
+    ],
+    "group": "abf46c9f0b4fd13f",
+    "page": "",
+    "ui": "",
+    "name": "Mission console",
+    "order": 1,
+    "width": 12,
+    "height": 0,
+    "format": "<template>\n  <div v-if=\"game\" class=\"mission\" :class=\"{won: game.stage === 4, lost: game.stage >= 5}\">\n    <div class=\"top\">PROJECT UMBRA <span>ESCAPE BOX / 01</span></div>\n    <div class=\"clock\">{{ game.time }}</div>\n\n    <div class=\"progress\">\n      <span v-for=\"i in 3\" :key=\"i\" :class=\"{done: game.stage > i, active: game.stage === i}\"></span>\n    </div>\n\n    <h2>{{ game.title }}</h2>\n    <p>{{ game.text }}</p>\n    <p v-if=\"game.hint\" class=\"clue\">{{ game.clue }}</p>\n\n    <strong v-if=\"game.holding\">Hold steady</strong>\n    <strong v-else-if=\"game.stage === 3\">{{ game.step }} / 4 symbols accepted</strong>\n    <strong v-else>{{ game.open ? 'Lid open' : 'Lid closed' }}</strong>\n\n    <div class=\"controls\">\n      <button @click=\"send({payload: 'START'})\" :disabled=\"game.open || game.stage !== 0\">Start mission</button>\n      <button @click=\"send({payload: 'RESET'})\">Reset game</button>\n    </div>\n    <small>Press a remote key for a clue. One per puzzle, 10 seconds each.</small>\n    <br>\n    <small>Hints used {{ game.hints }} · Mistakes {{ game.mistakes }}</small>\n  </div>\n  <div v-else class=\"mission\">Waiting for Arduino data. Check the USB connection.</div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { game: null, timer: null }\n  },\n  watch: {\n    msg(message) {\n      if (!message || !message.payload || typeof message.payload !== \"object\") return\n      this.game = message.payload\n\n      // Hide the old countdown if the USB messages stop.\n      clearTimeout(this.timer)\n      this.timer = setTimeout(() => { this.game = null }, 3000)\n    }\n  },\n  unmounted() {\n    clearTimeout(this.timer)\n  }\n}\n</script>\n\n<style>\n.mission {\n  background: #101c2a;\n  color: #faf7ed;\n  padding: 32px 18px;\n  border-radius: 12px;\n  text-align: center;\n}\n.mission.won { background: #103f3b; }\n.mission.lost { background: #50222a; }\n.mission .top {\n  display: flex;\n  justify-content: space-between;\n  color: #8cebc8;\n  font-size: 13px;\n  font-weight: bold;\n  letter-spacing: 2px;\n}\n.mission .clock {\n  font: bold clamp(54px, 10vw, 100px) monospace;\n  margin: 24px auto;\n}\n.mission .progress {\n  display: flex;\n  gap: 8px;\n  max-width: 380px;\n  margin: 0 auto 22px;\n}\n.mission .progress span { flex: 1; height: 5px; background: #47576b; }\n.mission .progress .done { background: #70e1bc; }\n.mission .progress .active { background: #ffce76; }\n.mission.lost .progress span { background: #ff9284; }\n.mission h2 { font-size: 32px; }\n.mission p { font-size: 18px; margin: 16px auto; }\n.mission strong, .mission .clue { color: #ffce76; }\n.mission small, .mission .top span { color: #c3d0dd; }\n.mission .controls { margin: 18px 0; }\n.mission button {\n  background: #ffce76;\n  color: #13202c;\n  border-radius: 6px;\n  padding: 10px 18px;\n  margin: 5px;\n  font-weight: bold;\n}\n.mission button + button { background: #d9e3ed; }\n.mission button:disabled { opacity: 0.45; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": ""
+  },
+  {
+    "id": "499478e3cb7181ec",
+    "type": "ui-template",
+    "z": "2be06c283415e8bc",
+    "x": 790,
+    "y": 140,
+    "wires": [
+      [
+        "97c217e77dbc1388"
+      ]
+    ],
+    "group": "cb2f430cabbfeed6",
+    "page": "",
+    "ui": "",
+    "name": "Analysis and settings",
+    "order": 1,
+    "width": 12,
+    "height": 0,
+    "format": "<template>\n  <div class=\"analysis\">\n    <h3>Sensor readings</h3>\n    <p v-if=\"!reading\">Waiting for Arduino data. Check the USB connection.</p>\n\n    <div v-else>\n      <div class=\"readings\">\n        <div :class=\"{warning: reading.dark}\">\n          Light · raw to percent\n          <b>{{ reading.raw }} / 1023 × 100 = {{ reading.light }}%</b>\n          {{ reading.dark ? 'Below light limit' : 'At or above light limit' }}\n        </div>\n\n        <div :class=\"{warning: reading.distance === null}\">\n          Distance\n          <b>{{ reading.distance === null ? 'No echo' : reading.distance + ' cm' }}</b>\n          {{ reading.distance === null ? 'Gauge shows last valid reading' : reading.status }}\n        </div>\n\n        <div>\n          Light range\n          <b>{{ reading.min }}% – {{ reading.max }}%</b>\n          Minimum and maximum\n        </div>\n\n        <div>\n          Average distance\n          <b>{{ reading.average }} cm</b>\n          Last 20 valid readings\n        </div>\n\n        <div>\n          Target entries\n          <b>{{ reading.entries }}</b>\n          Within 2 cm of the target\n        </div>\n      </div>\n\n      <h3>Settings</h3>\n      <p>Current Arduino settings · Light limit {{ reading.limit }} · Target {{ reading.target }} cm</p>\n\n      <label>Light limit · {{ light }} / 1023\n        <input type=\"range\" min=\"1\" max=\"1023\" v-model=\"light\">\n      </label>\n      <label>Distance target · {{ distance }} cm\n        <input type=\"range\" min=\"5\" max=\"40\" v-model=\"distance\">\n      </label>\n\n      <button @click=\"applySettings()\">Apply to Arduino</button>\n      <button @click=\"send({payload: 'CLEAR'})\">Reset statistics</button>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { reading: null, light: 90, distance: 12, timer: null }\n  },\n  watch: {\n    msg(message) {\n      if (!message || !message.payload || typeof message.payload !== \"object\") return\n\n      // Set the sliders once so new readings do not move them while editing.\n      if (!this.reading) {\n        this.light = message.payload.limit\n        this.distance = message.payload.target\n      }\n      this.reading = message.payload\n      clearTimeout(this.timer)\n      this.timer = setTimeout(() => { this.reading = null }, 3000)\n    }\n  },\n  methods: {\n    applySettings() {\n      this.send({payload: \"SET,\" + this.light + \",\" + this.distance})\n    }\n  },\n  unmounted() {\n    clearTimeout(this.timer)\n  }\n}\n</script>\n\n<style>\n.analysis {\n  background: #101c2a;\n  color: #f5f6fa;\n  padding: 20px;\n  border-radius: 12px;\n}\n.analysis h3 { color: #ffce76; }\n.analysis .readings {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin: 14px 0 20px;\n}\n.analysis .readings div {\n  flex: 1 1 185px;\n  background: #203044;\n  padding: 14px;\n  border-radius: 6px;\n  color: #c3d0dd;\n  font-size: 14px;\n}\n.analysis b {\n  display: block;\n  color: #81edc8;\n  font-size: 18px;\n  margin: 5px 0;\n}\n.analysis .readings .warning { background: #57351f; color: white; }\n.analysis .warning b { color: #ffce76; }\n.analysis p { margin: 8px 0 16px; }\n.analysis input {\n  display: block;\n  accent-color: #ffce76;\n  width: 100%;\n  margin: 6px 0 16px;\n}\n.analysis button {\n  background: #ffce76;\n  color: #13202c;\n  padding: 10px 16px;\n  border-radius: 6px;\n  font-weight: bold;\n  margin: 5px 10px 0 0;\n}\n.analysis button + button { background: #d9e3ed; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "local",
+    "className": ""
+  },
+  {
+    "id": "97c217e77dbc1388",
+    "type": "function",
+    "z": "2be06c283415e8bc",
+    "x": 1050,
+    "y": 100,
+    "wires": [
+      [
+        "67561e9f3671d091"
+      ]
+    ],
+    "name": "Check commands",
+    "func": "// Reset statistics in Node-RED only.\nlet command = String(msg.payload);\nif (command === \"CLEAR\") {\n    flow.set(\"session\", null);\n    return null;\n}\n\n// Each command for the Arduino must end with a new line.\nif (command === \"START\" || command === \"RESET\") {\n    msg.payload = command + \"\\n\";\n    return msg;\n}\n\n// Example from the sliders: SET,90,12\nif (!/^SET,\\d{1,4},\\d{1,2}$/.test(command)) {\n    return null;\n}\nlet parts = command.split(\",\");\nlet light = Number(parts[1]);\nlet distance = Number(parts[2]);\nif (light < 1 || light > 1023) return null;\nif (distance < 5 || distance > 40) return null;\n\nmsg.payload = \"L\" + light + \"\\nD\" + distance + \"\\n\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "67561e9f3671d091",
+    "type": "serial out",
+    "z": "2be06c283415e8bc",
+    "x": 1290,
+    "y": 100,
+    "wires": [],
+    "serial": "a3399cbf97ba9e22",
+    "name": "Arduino commands"
+  },
+  {
+    "id": "3606a3bdba444417",
+    "type": "ui-gauge",
+    "z": "2be06c283415e8bc",
+    "name": "Light",
+    "group": "e2784fe0711a8376",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 6,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Light",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "color": "#58cdb9",
+        "from": "0",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "100",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 550,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "274bc27ff409d95e",
+    "type": "ui-chart",
+    "z": "2be06c283415e8bc",
+    "group": "e2784fe0711a8376",
+    "name": "",
+    "label": "Light history (%)",
+    "order": 2,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "100",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 1,
+    "showLegend": true,
+    "removeOlder": "5",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#64d8cb"
+    ],
+    "textColor": [
+      "#cedbeb"
+    ],
+    "textColorDefault": false,
+    "gridColor": [
+      "#34475f"
+    ],
+    "gridColorDefault": false,
+    "width": 6,
+    "height": 5,
+    "className": "",
+    "interpolation": "linear",
+    "x": 590,
+    "y": 300,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "9bee2455484c727d",
+    "type": "ui-gauge",
+    "z": "2be06c283415e8bc",
+    "name": "Distance",
+    "group": "fbb0e7760ae1f6e6",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 6,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Distance",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "cm",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "color": "#ffce76",
+        "from": "0",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "400",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 550,
+    "y": 380,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a0c4e82c284a6a85",
+    "type": "ui-chart",
+    "z": "2be06c283415e8bc",
+    "group": "fbb0e7760ae1f6e6",
+    "name": "",
+    "label": "Distance history (cm)",
+    "order": 2,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 1,
+    "showLegend": true,
+    "removeOlder": "5",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#ffce76"
+    ],
+    "textColor": [
+      "#cedbeb"
+    ],
+    "textColorDefault": false,
+    "gridColor": [
+      "#34475f"
+    ],
+    "gridColorDefault": false,
+    "width": 6,
+    "height": 5,
+    "className": "",
+    "interpolation": "linear",
+    "x": 590,
+    "y": 440,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "8c432b16f3397753",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "node-red-node-serialport": "2.1.0",
+      "@flowfuse/node-red-dashboard": "1.39.0"
+    }
+  }
 ]
