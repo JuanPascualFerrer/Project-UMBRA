@@ -12,7 +12,7 @@ UMBRA is a three-minute escape box for students who enjoy puzzles. I turned a sh
 | --- | --- |
 | <img src="docs/box.png" height="320" alt="The Watcher, The Threshold and The Message on the closed lid"> | <img src="docs/inside.png" height="320" alt="Open box with the Uno, breadboard, sensor wiring and foil lid contacts"> |
 
-[Open the wiring diagram](docs/wiring.svg) to see how the sensors, buttons and lid contact connect to the Uno. The built-in LED on D13 lights up when the player wins. The three green LEDs on the lid are not wired into the game.
+[Open the wiring diagram](docs/wiring.jpg) to see how the sensors, buttons and lid contact connect to the Uno. The built-in LED on D13 lights up when the player wins. The three green LEDs on the lid are not wired into the game.
 
 ## How to run it
 
